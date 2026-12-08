@@ -487,7 +487,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-CI 在 Ubuntu / Windows / macOS 三平台、Python 3.9 与 3.13 上跑全套测试（`.github/workflows/ci.yml`），覆盖：
+CI 在 Ubuntu / Windows / macOS 三平台、Python 3.9 与 3.13 上跑全套测试（`.github/workflows/ci.yml`）；Ubuntu 的 Python 3.9 job 固定在 `ubuntu-22.04`，因为 `ubuntu-latest` 已不提供 3.9。覆盖：
 
 - `router.py` 的 `ok / select / no_kb / error` 四种分支；
 - `fmparse.py` 的 PyYAML 后端与无 PyYAML 降级后端；

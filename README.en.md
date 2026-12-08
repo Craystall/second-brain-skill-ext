@@ -316,7 +316,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-CI runs the pytest suite on Ubuntu / Windows / macOS with Python 3.9 and 3.13, covering router branches, fmparse fallback, lint fixtures, web_clip extraction/save/robots, graph_builder output, and `--help` smoke for every entry script. A separate zero-dependency job runs without PyYAML and with `FM_FORCE_FALLBACK=1`.
+CI runs the pytest suite on Ubuntu / Windows / macOS with Python 3.9 and 3.13; the Ubuntu 3.9 job is pinned to `ubuntu-22.04` because `ubuntu-latest` no longer provides 3.9. It covers router branches, fmparse fallback, lint fixtures, web_clip extraction/save/robots, graph_builder output, and `--help` smoke for every entry script. A separate zero-dependency job runs without PyYAML and with `FM_FORCE_FALLBACK=1`.
 
 ---
 
