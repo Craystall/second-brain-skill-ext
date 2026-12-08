@@ -2,6 +2,14 @@
 
 本仓库基于 [ChavesLiu/second-brain-skill](https://github.com/ChavesLiu/second-brain-skill) v1.0（MIT License）进行改进与完善，以下记录本仓库的后续变更。日期格式 `YYYY-MM-DD`。
 
+## [1.5.2] - 2026-12-08
+
+### Changed
+- `README.md` / `README.en.md`：首屏补「来源与归属 / Provenance」段落，写明派生关系、非官方仓库、理念源头与相对上游的增量；同时改写与原文措辞过近的导语。
+- `workflows/init.md` / `workflows/wipe.md`：文件头补上游来源注记，避免单独打开这两个文件时看不到出处。
+- `LICENSE`：在保留上游版权行的前提下补 `Modifications Copyright (c) 2026 Crystal`。
+- `SKILL.md`：`author` 改为 `ChavesLiu, Crystal`，版本号 `v1.5.1` → `v1.5.2`。
+
 ## [1.5.1] - 2026-12-08
 
 ### Added

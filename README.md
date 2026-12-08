@@ -2,9 +2,11 @@
 
 **中文** | [English](README.en.md)
 
-用 LLM 构建和维护的个人知识库。LLM 负责所有繁重的整理工作 — 摘要、交叉引用、归档、一致性维护 — 你负责挑选素材、提出好问题、思考这一切意味着什么。
+用 LLM 构建和维护的个人知识库。LLM 承担摘要、交叉引用、归档与一致性维护这些体力活，你负责选素材、提问、判断什么值得留下。
 
-本项目基于 [ChavesLiu/second-brain-skill](https://github.com/ChavesLiu/second-brain-skill) v1.0（MIT License）进行改进与完善；主要改动包括结构层、块页物理分类、web_clip、lint 门禁、测试与 CI 等。
+> **来源与归属**：本项目派生自 [ChavesLiu/second-brain-skill](https://github.com/ChavesLiu/second-brain-skill) v1.0（MIT License，上游版权归原作者），**不是上游官方仓库**。理念源头是 Andrej Karpathy 的 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)。
+>
+> 相对上游的增量：结构层（章 → 节 → 页，印刷页/PDF 页双坐标）、块页物理分类（文本 / 图 / 表 / 公式，一物一页）、主题域层、公式脚本库（可运行 Python + `--demo` 复现）、网络收录 `web_clip`、28 项 lint 门禁、53 个 pytest 与三平台 CI。上游 `workflows/` 的流程说明为沿用文本，已在文件头逐篇注明来源。
 
 ![知识图谱示例：合成示例知识库，6 个页面、17 条边](docs/demo-graph.png)
 

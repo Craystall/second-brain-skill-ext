@@ -2,9 +2,11 @@
 
 [中文](README.md) | **English**
 
-An LLM-built and maintained personal knowledge base. The LLM handles all the heavy lifting — summarization, cross-referencing, archiving, consistency maintenance — while you curate materials, ask good questions, and think about what it all means.
+An LLM-built and maintained personal knowledge base. The LLM does the summarizing, cross-referencing and filing; you decide what goes in and what is worth keeping.
 
-This project is based on [ChavesLiu/second-brain-skill](https://github.com/ChavesLiu/second-brain-skill) v1.0 (MIT License) and extends it with structure layers, physical block pages, web clipping, lint gates, tests, and CI.
+> **Provenance**: this repository is derived from [ChavesLiu/second-brain-skill](https://github.com/ChavesLiu/second-brain-skill) v1.0 (MIT License; upstream copyright remains with the original author). It is **not** the official upstream repository. The underlying idea comes from Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
+>
+> Added on top of upstream: structural layer (chapter → section → page, with print/PDF page coordinates), physical block pages (text / figure / table / formula), domain layer, formula script library (runnable Python with `--demo`), `web_clip`, a 28-check lint gate, 53 pytest cases and a three-OS CI matrix. Upstream `workflows/` prose is reused and credited at the top of each such file.
 
 ![Knowledge graph demo: synthetic sample KB, 6 pages and 17 edges](docs/demo-graph.png)
 

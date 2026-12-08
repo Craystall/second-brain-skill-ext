@@ -1,5 +1,7 @@
 # Init 工作流
 
+> 本文件沿用上游 [ChavesLiu/second-brain-skill](https://github.com/ChavesLiu/second-brain-skill) v1.0（MIT License）的流程说明，仅做本地化与少量调整；上游版权归原作者所有。
+
 创建并注册一个新的知识库。
 
 ## 工作流程

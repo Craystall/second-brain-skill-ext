@@ -1,5 +1,7 @@
 # Wipe 工作流
 
+> 本文件沿用上游 [ChavesLiu/second-brain-skill](https://github.com/ChavesLiu/second-brain-skill) v1.0（MIT License）的流程说明，仅做本地化与少量调整；上游版权归原作者所有。
+
 清空或删除知识库内容，所有删除操作均经用户确认，文件移入回收站可恢复。
 
 > 📌 **路径约定**: 本文档中的 `raw/`、`wiki/` 均指当前知识库的绝对路径，由 SKILL.md 路由时确定（`KB_RAW`、`KB_WIKI`）。
