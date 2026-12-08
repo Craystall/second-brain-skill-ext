@@ -1,0 +1,11 @@
+{
+  "default": "my-kb",
+  "registries": {
+    "my-kb": {
+      "name": "我的知识库",
+      "path": "/absolute/path/to/my-kb",
+      "language": "zh",
+      "created": "2026-01-01"
+    }
+  }
+}
