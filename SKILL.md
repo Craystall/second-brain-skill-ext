@@ -51,9 +51,27 @@ user-invocable: true
 
 除 `query` 的回答与 `lint` 的报告在对话内输出外，其余产物都落在知识库目录内。`lint` 的 P0 是发布门禁，P0 未清零不得发布。
 
-## 附加能力索引
+## 可选扩展（非核心链路，按需启用）
 
-公式脚本导出、网络文章收录（clip）、结构层、内容块/概念页/块检索的用法统一放在 workflow 中按需读取：公式见 `workflows/ingest/05-formula.md`，网页收录见 `workflows/clip.md`，结构层见 `workflows/structure.md`，内容块与块检索见 `workflows/ingest/07-figure.md` §8.5。
+以下能力不在核心链路上，**只在用户明确要求或对应意图命中时才读取对应 workflow**，未启用不影响核心能力：
+
+| 扩展 | 入口 | 何时用 |
+|---|---|---|
+| 网络文章收录 `clip` | `workflows/clip.md` | 用户给出公众号 / 知乎 / CSDN / 网页链接要求收录 |
+| 公式脚本导出 | `workflows/ingest/05-formula.md` | 用户要求把公式块页交付为可运行 Python 脚本（`scripts/formula_export.py`） |
+| 块级检索 | `workflows/ingest/07-figure.md` §8.5 | 问「所有结构图在哪」「这张图和哪些公式互为前提」（`scripts/block_tool.py`，只读） |
+
+> 结构层（`workflows/structure.md`）与内容块物化（`scripts/content_layout.py` / `scripts/concept_tool.py`）**不是可选项**：PDF 素材的 `ingest` 先建章 → 节 → 页骨架，块页由 `content_layout.py` 落盘，`09-link-verify.md` 把两者列为硬红线。
+
+## 范围边界
+
+**做什么**：把本地素材收进知识库（建库 / 收录 / 查询 / 体检 / 建图 / 重置），并维护 Markdown 真相源及其派生产物（sidecar JSON、块页、graph、outline）。
+
+**不做什么**：
+
+- 纯代码任务、通用文件操作、通用对话——不触发本技能；
+- 不做通用爬虫：`clip` 不绕过反爬、登录与付费墙，受限页面返回 `blocked`，交回 Web Clipper / 打印 PDF 后人工放进 `raw/`；
+- 不改写 `raw/` 中已有素材（仅 `clip` 写入新文件），不替代 Obsidian 等客户端，不负责素材本身的 OCR / 语音转写。
 
 ## 执行步骤
 
