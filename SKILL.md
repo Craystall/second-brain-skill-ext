@@ -3,9 +3,9 @@ name: wiki
 version: v1.5.2
 author: ChavesLiu, Crystal
 description: |
-  知识库管理工具。收录素材、查询知识、结构层/页码查询、文本/图/表/公式四目录检索、健康检查、重置删除。
-  TRIGGER when: 用户提到「收录」「加到知识库」「ingest」，或给出公众号/知乎/CSDN/网页文章链接要求收录，或提出知识库中可能有答案的问题（如「XX 是什么」「对比 XX 和 YY」「整理 XX 的信息」），或要求「检查知识库」「lint」，或要求「清空」「删除」「重置」知识库内容，或问「第 41 页有什么」「2.4 节覆盖哪些页」「所有结构图在哪」「公式/表格/图放在哪」，或给出对知识库操作方式的反馈/偏好。
-  DO NOT TRIGGER when: 问题与知识库无关（纯代码任务、文件操作、通用对话），或用户明确说不需要查知识库。
+  知识库管理工具：收录素材、查询知识、结构层/页码查询、内容块四目录检索、lint 检查、图谱重建、重置删除。
+  TRIGGER when: 用户说「收录」「加到知识库」「ingest」，或给出公众号/知乎/CSDN/网页链接要求收录；或问知识库中可能有答案的问题（「XX 是什么」「对比 XX 和 YY」「整理 XX 的信息」）；或要求「检查知识库」「lint」「重建关系图」「看知识树」「清空/删除/重置」；或问「第 41 页有什么」「2.4 节覆盖哪些页」「所有结构图在哪」「公式/表格/图放在哪」；或对知识库操作方式给反馈/偏好。
+  DO NOT TRIGGER when: 与知识库无关（纯代码任务、文件操作、通用对话），或用户明确说不需要查知识库。
 user-invocable: true
 ---
 
@@ -35,41 +35,25 @@ user-invocable: true
 
 > 交互约定：若宿主没有 `AskUserQuestion`，用普通文本列出选项并等待用户回复，不要跳过确认步骤；`workflows/` 中提到 `AskUserQuestion` 的地方均按此兜底。
 
-## 附加脚本：公式脚本库
+## 输入与产出
 
-`blocks/formulas/` 的公式块页里每个公式都带一份可运行 Python（符号表 + 函数 + 示例验算）。收录收尾时用 `scripts/formula_export.py` 把它们**扇出成独立脚本**，作为编译产物交付：
+| 子命令 | 用户提供 | 拿回什么 |
+|---|---|---|
+| `init` | 知识库名称、语言（可选） | 新建 KB 目录（`raw/assets`、`wiki/{sources,domains,entities,concepts,analyses,exports,.state}`）+ 核心文件（`index.md` `overview.md` `log.md` `conventions.md`）+ 注册到 `registries.json` |
+| `ingest` | `raw/` 下的素材文件名（省略则收录全部）；可选 `format=md\|json\|both`（默认 both） | `wiki/` 下素材摘要页、实体页、概念页与块页；`wiki/exports/<slug>.json` 结构化 sidecar；`graph.json` + `graph.html`；`index.md` / `overview.md` / `log.md` 更新 |
+| `clip` | 文章 URL | `raw/<slug>.md` + `raw/assets/<slug>/` 图片 + `meta.json`，返回 JSON（`status / title / platform / md_path / images / warnings / next`）；`blocked` 时不写半成品 |
+| `query` | 一个问题（或操作偏好 / 纠错） | 带 `[[页面]]` 引用的回答 + 本次知识回写清单（自动更新了哪些页、建议新建或标注什么） |
+| `lint` | 无参数 | 《Wiki 健康检查报告》：统计 + P0 / P1 / P2 分级清单 + 语义层评审 + 发布结论（P0 未清零时标注阻断） |
+| `graph` | 无参数 | `exports/graph.json` + `graph.html` + 《关系图报告》（节点 / 边 / 深度 / 孤岛断链） |
+| `structure` | 素材 slug（可选页码） | `structure.chapters/sections/pages` + 导航页 `wiki/outline/<slug>-structure.md`；`page` 查询返回该页的块分布 |
+| `wipe` | `all` / 关键词 / `trash` / `restore` / `empty-trash` | 页面移入回收站（可 `restore` 恢复）或永久清空；返回移动 / 更新 / 删除数量与 lint 结果 |
+| `test` | 无参数 | 人工验收报告（Test 1–7 逐项结果汇总） |
 
-```
-python <skill-dir>/scripts/formula_export.py --wiki-dir <KB_WIKI> [--out <目录>] [--verify]
-```
+除 `query` 的回答与 `lint` 的报告在对话内输出外，其余产物都落在知识库目录内。`lint` 的 P0 是发布门禁，P0 未清零不得发布。
 
-- 一个公式 atom → 一个 `<函数名>.py`，支持 `--demo`（复现教材例题）/ `--func`（多函数切换）/ `--json`（机读）；
-- 默认输出 `<KB_ROOT>/tools/formulas`，登记表写 `<KB_WIKI>/exports/formula-scripts.json`；
-- 示例值覆盖不到的必填参数，写在 `<KB_WIKI>/formula-overrides.json`，导出时自动读取；
-- lint 的 `formula_scripts` 检查负责「页面有公式、脚本库没导出」的对账；脚本库可随时重建，**不要手改**。
+## 附加能力索引
 
-## 附加脚本：网络文章收录（clip）
-
-`scripts/web_clip.py` 把微信公众号、知乎、CSDN 或普通网页的公开文章抓成本地 Markdown，落到 `raw/`，再走正常 `ingest`：
-
-```
-python <skill-dir>/scripts/web_clip.py --raw-dir <KB_RAW> --json <url>
-```
-
-- 产物：`raw/<slug>.md` + `raw/assets/<slug>/img-00N.*` + `meta.json`；正文图片改为本地相对路径引用。
-- 已知平台走专用正文容器（`#js_content` / `.RichText` / `#content_views`），通用网页按正文密度兜底。
-- 遇到登录、付费墙、验证页、纯图片正文、CSDN 预览截断时返回 `blocked`，不写半成品；按 `workflows/clip.md` 改为 Web Clipper / 打印 PDF 后放入 `raw/`。
-- 不绕过反爬；`--cookie-file` 供用户提供自己的登录态，`--retries` / `--delay` 控制重试与间隔，`--respect-robots` 默认开启、`--ignore-robots` 仅用于已获授权来源；`--ca-file` / `--insecure` 处理证书异常（后者仅可信来源，结果会带 warning）。
-- 脚本只写 `raw/`，不改 `wiki/`；收录完成后由用户确认再执行 `/wiki ingest`。ingest 写 source 页时把 `assets/<slug>/...` 改写为 `../../raw/assets/<slug>/...`。
-
-## 附加脚本：结构层与内容块
-
-- **结构层**：`scripts/structure_extract.py`（TOC → `structure.chapters/sections/pages`，页覆盖率对账；`page --source <slug> --page 41` 回答"第 41 页有什么"）。见 `workflows/structure.md`。
-- **内容块（物理分类）**：`scripts/content_layout.py`（`plan` 统计四类块并检测大小写冲突，`build` 把文本/图/表/公式分别物化到 `blocks/texts|figures|tables|formulas/`，`audit` 校验块页与双向链接）。
-- **概念页摘要**：`scripts/concept_tool.py`（`plan/apply/audit` 把 `concepts/*.md` 压回“概述段 + 出处定位 + Related”，详细定义/公式/图示/表格只留在块页；`audit` 命中明细章节即报错）。
-- **块检索与关系**：`scripts/block_tool.py`（只读；`find --form figure --kind structure` 回答"所有结构图在哪"，`related --block-id ...` 沿图回答"这张图和哪些公式互为前提"）。
-
-细节见 `workflows/ingest.md` §6.4。
+公式脚本导出、网络文章收录（clip）、结构层、内容块/概念页/块检索的用法统一放在 workflow 中按需读取：公式见 `workflows/ingest/05-formula.md`，网页收录见 `workflows/clip.md`，结构层见 `workflows/structure.md`，内容块与块检索见 `workflows/ingest/07-figure.md` §8.5。
 
 ## 执行步骤
 
