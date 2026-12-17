@@ -94,6 +94,7 @@ The Skill is installed globally; knowledge base directories are created by the u
 ├── .gitignore                #   Ignore local registry, cookies, caches
 ├── docs/                     #   Demo screenshot
 ├── workflows/                #   Detailed workflows for each sub-command
+│   ├── extensions.md         #   Optional-extension index (clip / formula export / block lookup)
 │   └── ingest/               #   Staged ingest files (ingest.md is the short index)
 └── scripts/                  #   Helper scripts (lint / graph_builder / domain_tool / formula_export / structure_extract / content_layout / concept_tool / block_tool / web_clip / fmparse / router / io_utils)
 

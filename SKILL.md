@@ -1,6 +1,6 @@
 ---
 name: wiki
-version: v1.5.2
+version: v1.5.3
 author: ChavesLiu, Crystal
 description: |
   知识库管理工具：收录素材、查询知识、结构层/页码查询、内容块四目录检索、lint 检查、图谱重建、重置删除。
@@ -51,17 +51,9 @@ user-invocable: true
 
 除 `query` 的回答与 `lint` 的报告在对话内输出外，其余产物都落在知识库目录内。`lint` 的 P0 是发布门禁，P0 未清零不得发布。
 
-## 可选扩展（非核心链路，按需启用）
+## 可选扩展
 
-以下能力不在核心链路上，**只在用户明确要求或对应意图命中时才读取对应 workflow**，未启用不影响核心能力：
-
-| 扩展 | 入口 | 何时用 |
-|---|---|---|
-| 网络文章收录 `clip` | `workflows/clip.md` | 用户给出公众号 / 知乎 / CSDN / 网页链接要求收录 |
-| 公式脚本导出 | `workflows/ingest/05-formula.md` | 用户要求把公式块页交付为可运行 Python 脚本（`scripts/formula_export.py`） |
-| 块级检索 | `workflows/ingest/07-figure.md` §8.5 | 问「所有结构图在哪」「这张图和哪些公式互为前提」（`scripts/block_tool.py`，只读） |
-
-> 结构层（`workflows/structure.md`）与内容块物化（`scripts/content_layout.py` / `scripts/concept_tool.py`）**不是可选项**：PDF 素材的 `ingest` 先建章 → 节 → 页骨架，块页由 `content_layout.py` 落盘，`09-link-verify.md` 把两者列为硬红线。
+不在核心链路上的能力（`clip` 网络文章收录、公式脚本导出、块级检索）见 `workflows/extensions.md`；结构层与内容块物化属于 `ingest` 核心链路，不是可选项。
 
 ## 范围边界
 

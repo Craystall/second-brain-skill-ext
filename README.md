@@ -120,6 +120,7 @@ Skill 安装在宿主约定的 skills 目录（Claude Code 默认 `~/.claude/ski
 ├── .gitignore                #   本机注册表、cookie、缓存等忽略规则
 ├── docs/                     #   Demo 截图
 ├── workflows/                #   各子命令的详细工作流
+│   ├── extensions.md         #   可选扩展索引（clip / 公式脚本导出 / 块级检索）
 │   └── ingest/               #   ingest 的分阶段文件（入口 ingest.md 只做索引与读取约定）
 └── scripts/                  #   辅助脚本（lint / graph_builder / domain_tool / formula_export / structure_extract / content_layout / concept_tool / block_tool / web_clip / fmparse / router / io_utils）
 

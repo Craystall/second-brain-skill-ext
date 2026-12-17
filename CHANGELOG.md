@@ -2,6 +2,15 @@
 
 本仓库基于 [ChavesLiu/second-brain-skill](https://github.com/ChavesLiu/second-brain-skill) v1.0（MIT License）进行改进与完善，以下记录本仓库的后续变更。日期格式 `YYYY-MM-DD`。
 
+## [1.5.3] - 2026-12-17
+
+### Changed
+- `SKILL.md`：description 补「重建关系图 / 看知识树」触发词并压缩措辞；三段「附加脚本」内联说明收束为索引，细节改由 workflow 按需读取。
+- `SKILL.md`：新增「输入与产出」表（9 个子命令的「用户提供 → 拿回什么」）与「范围边界」（做什么 / 不做什么）。
+- `workflows/extensions.md`：新增可选扩展索引（`clip` / 公式脚本导出 / 块级检索）；注明结构层与内容块物化属于 `ingest` 核心链路，不是可选项。`SKILL.md` 只留一行指针。
+- `README.md` / `README.en.md`：目录树补 `workflows/extensions.md`。
+- `SKILL.md`：版本号 `v1.5.2` → `v1.5.3`。
+
 ## [1.5.2] - 2026-12-08
 
 ### Changed
